@@ -2,6 +2,8 @@
 
 This repository is for exploring and developing scripts for `pflib` library, responsible for communicating with the Polarfire FPGA on the HCAL and ECAL front ends for LDMX. Check out the `pflib` library in the formal LDMX codespace [here](https://github.com/LDMX-Software/pflib). 
 
+`pflib`'s primary executable, `[pftool](https://github.com/LDMX-Software/pflib/tree/main/tool)`, has an interactive mode. The user would navigate a series of menus to configure the Polarfire FPGA and conduct tests like charge injection. Alternatively, one can run `pftool` in a scripting mode, using argument `-s`. This repository contains these scripts. The scripts are equivalent to lists of menu selections. 
+
 # Setup 
 1. Connect to the CERN network, either by connecting to the wifi network "CERN" on-site or by logging into lxplus. 
 2. Connect to the LDMX DAQ computer in the experimental hutch, `ssh ldmx@ldmxdaq-test.cern.ch`. Ask a team member for the password. 
