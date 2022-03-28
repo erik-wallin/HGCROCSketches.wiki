@@ -6,7 +6,7 @@ This repository is for exploring and developing scripts for `pflib` library, res
 
 Communication with the FPGA runs through Rogue and uHAL. 
 
-# Setup 
+# Setup (per ssh session)
 1. Connect to the CERN network, either by connecting to the wifi network "CERN" on-site or by logging into lxplus. 
 2. Connect to the LDMX DAQ computer in the experimental hutch, `ssh ldmx@ldmxdaq-test.cern.ch`. Ask a team member for the password. 
 3. Once connected to the LDMX DAQ computer, enter the `pflib` library directory. The [`pflib` library](https://github.com/LDMX-Software/pflib) is responsible for communications with the FPGA within the LDMX HCal and ECal front end chips. 
@@ -26,23 +26,18 @@ export PFTOOLRC=/home/ldmx/pflib/pflib/dpm1.pftoolrc
 ```
 
 # Configuring the FPGA after power-cycling 
-
+`./pflib/pftool cob1-dpm1 -s run/general_setup.txt`
 
 # Data collection 
 ## Charge injection
+1. Turn on the charge injection, `./pflib/pftool cob1-dpm1 -s run/charge_injection_setup_on.txt`
+2. Run the charge injection, `./pflib/pftool cob1-dpm1 -s run/pulseScan.txt`
+**We may have to clear our `data/led` directory before running..**
 
 ## LED flash 
 
-
-
-6. Configure the backplane itself. 
-
-./pflib/pftool cob1-dpm1 -s run/general_setup.txt
-./pflib/pftool cob1-dpm1 -s run/charge_injection_setup_on.txt
-rm -r data/led/
-mkdir data/led
-./pflib/pftool cob1-dpm1 -s run/pulseScan.txt
-
+# Data decoding 
+```
 ./pflib/pfdecoder -r 0 -a ./data/led/0.raw | tee ./data/led/0.txt
 ./pflib/pfdecoder -r 0 -a ./data/led/1.raw | tee ./data/led/1.txt
 ./pflib/pfdecoder -r 0 -a ./data/led/2.raw | tee ./data/led/2.txt
@@ -62,9 +57,7 @@ ls
 
 scp -r ldmx@ldmxdaq-test.cern.ch:/home/ldmx/pflib/data/led ./chargeScan2
 python run.py
-
-
-# Data decoding 
+```
 
 # Pedestal alignment 
 
