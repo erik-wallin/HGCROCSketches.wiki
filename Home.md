@@ -3,6 +3,48 @@
 This repository is for exploring and developing scripts for `pflib` library, responsible for communicating with the Polarfire FPGA on the HCAL and ECAL front ends for LDMX. Check out the `pflib` library in the formal LDMX codespace [here](https://github.com/LDMX-Software/pflib). 
 
 # Setup 
+1. Connect to the CERN network, either by connecting to the wifi network "CERN" on-site or by logging into lxplus. 
+2. Connect to the LDMX DAQ computer in the experimental hutch, `ssh ldmx@ldmxdaq-test.cern.ch`. Ask a team member for the password. 
+3. Once connected to the LDMX DAQ computer, enter the `pflib` library directory. The [`pflib` library](https://github.com/LDMX-Software/pflib) is responsible for communications with the FPGA within the LDMX HCal and ECal front end chips. 
+4. Establish a server-client relationship between the DAQ computer and the FPGA using command `srogue`. [[More information on Rogue]](https://github.com/LDMX-Software/pflib#rogue)
+5. Export definitions for connecting to one of the backplates.
+    - `0`: `source dpm0_setup.sh`
+    - `1`: `source dpm1_setup.sh`, matches the Lund backplate pattern
+
+
+
+ldmx@ldmxdaq-test:~/pflib$ cat dpm0_setup.sh 
+export LD_LIBRARY_PATH=/opt/cactus/lib:${LD_LIBRARY_PATH}
+export IPBUS_MAP_PATH=/home/ldmx/pflib/pflib/uhal
+export PFTOOLRC=/home/ldmx/pflib/pflib/dpm0.pftoolrc
+
+source dpm1_setup.sh
+./pflib/pftool cob1-dpm1 -s run/general_setup.txt
+./pflib/pftool cob1-dpm1 -s run/charge_injection_setup_on.txt
+rm -r data/led/
+mkdir data/led
+./pflib/pftool cob1-dpm1 -s run/pulseScan.txt
+
+./pflib/pfdecoder -r 0 -a ./data/led/0.raw | tee ./data/led/0.txt
+./pflib/pfdecoder -r 0 -a ./data/led/1.raw | tee ./data/led/1.txt
+./pflib/pfdecoder -r 0 -a ./data/led/2.raw | tee ./data/led/2.txt
+./pflib/pfdecoder -r 0 -a ./data/led/3.raw | tee ./data/led/3.txt
+./pflib/pfdecoder -r 0 -a ./data/led/4.raw | tee ./data/led/4.txt
+./pflib/pfdecoder -r 0 -a ./data/led/5.raw | tee ./data/led/5.txt
+./pflib/pfdecoder -r 0 -a ./data/led/6.raw | tee ./data/led/6.txt
+./pflib/pfdecoder -r 0 -a ./data/led/7.raw | tee ./data/led/7.txt
+./pflib/pfdecoder -r 0 -a ./data/led/8.raw | tee ./data/led/8.txt
+./pflib/pfdecoder -r 0 -a ./data/led/9.raw | tee ./data/led/9.txt
+./pflib/pfdecoder -r 0 -a ./data/led/10.raw | tee ./data/led/10.txt
+./pflib/pfdecoder -r 0 -a ./data/led/11.raw | tee ./data/led/11.txt
+./pflib/pfdecoder -r 0 -a ./data/led/12.raw | tee ./data/led/12.txt
+./pflib/pfdecoder -r 0 -a ./data/led/13.raw | tee ./data/led/13.txt
+./pflib/pfdecoder -r 0 -a ./data/led/14.raw | tee ./data/led/14.txt
+ls
+
+scp -r ldmx@ldmxdaq-test.cern.ch:/home/ldmx/pflib/data/led ./chargeScan2
+python run.py
+
 
 # Data decoding 
 
