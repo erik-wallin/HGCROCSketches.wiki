@@ -2,7 +2,9 @@
 
 This repository is for exploring and developing scripts for `pflib` library, responsible for communicating with the Polarfire FPGA on the HCAL and ECAL front ends for LDMX. Check out the `pflib` library in the formal LDMX codespace [here](https://github.com/LDMX-Software/pflib). 
 
-`pflib`'s primary executable, `[pftool](https://github.com/LDMX-Software/pflib/tree/main/tool)`, has an interactive mode. The user would navigate a series of menus to configure the Polarfire FPGA and conduct tests like charge injection. Alternatively, one can run `pftool` in a scripting mode, using argument `-s`. This repository contains these scripts. The scripts are equivalent to lists of menu selections. 
+`pflib`'s primary executable, [`pftool`](https://github.com/LDMX-Software/pflib/tree/main/tool), has an interactive mode. The user would navigate a series of menus to configure the Polarfire FPGA and conduct tests like charge injection. Alternatively, one can run `pftool` in a scripting mode, using argument `-s`. This repository contains these scripts. The scripts are equivalent to lists of menu selections. 
+
+Communication with the FPGA runs through Rogue and uHAL. 
 
 # Setup 
 1. Connect to the CERN network, either by connecting to the wifi network "CERN" on-site or by logging into lxplus. 
@@ -12,15 +14,29 @@ This repository is for exploring and developing scripts for `pflib` library, res
 5. Export definitions for connecting to one of the backplates.
     - `0`: `source dpm0_setup.sh`
     - `1`: `source dpm1_setup.sh`, matches the Lund backplate pattern
-
-
-
-ldmx@ldmxdaq-test:~/pflib$ cat dpm0_setup.sh 
+```
+# Assign the library path 
 export LD_LIBRARY_PATH=/opt/cactus/lib:${LD_LIBRARY_PATH}
-export IPBUS_MAP_PATH=/home/ldmx/pflib/pflib/uhal
-export PFTOOLRC=/home/ldmx/pflib/pflib/dpm0.pftoolrc
 
-source dpm1_setup.sh
+# Set up the IP bus for communications with uHAL
+export IPBUS_MAP_PATH=/home/ldmx/pflib/pflib/uhal
+
+# Export the path to the pftool configuration (.pftoolrc file format) 
+export PFTOOLRC=/home/ldmx/pflib/pflib/dpm1.pftoolrc
+```
+
+# Configuring the FPGA after power-cycling 
+
+
+# Data collection 
+## Charge injection
+
+## LED flash 
+
+
+
+6. Configure the backplane itself. 
+
 ./pflib/pftool cob1-dpm1 -s run/general_setup.txt
 ./pflib/pftool cob1-dpm1 -s run/charge_injection_setup_on.txt
 rm -r data/led/
