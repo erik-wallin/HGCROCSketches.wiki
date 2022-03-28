@@ -34,7 +34,7 @@ export PFTOOLRC=/home/ldmx/pflib/pflib/dpm1.pftoolrc
 2. Run the charge injection, `./pflib/pftool cob1-dpm1 -s run/pulseScan.txt`
 **We may have to clear our `data/led` directory before running..**
 
-## LED flash 
+## LED flash and single-photoelectron spectrum 
 
 # Data decoding 
 ```
@@ -59,12 +59,9 @@ scp -r ldmx@ldmxdaq-test.cern.ch:/home/ldmx/pflib/data/led ./chargeScan2
 python run.py
 ```
 
-# Pedestal alignment 
+# Calibrations
+## Pedestal alignment 
 
-# Charge injection 
+## TOT threshold 
 
-# LED flashing and single-photon spectrum 
-
-# TOT threshold 
-
-# TOA threshold 
+## TOA threshold 
