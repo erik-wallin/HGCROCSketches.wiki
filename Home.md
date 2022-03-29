@@ -62,6 +62,6 @@ python run.py
 # Calibrations
 ## Pedestal alignment 
 
-## TOT threshold 
+## Time-over-threshold (TOT) threshold 
 
-## TOA threshold 
+## Time-of-arrival (TOA) threshold 
