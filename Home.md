@@ -8,7 +8,9 @@ Communication with the FPGA runs through Rogue and uHAL.
 
 # Testbeam electronics readout overview 
 <img width="631" alt="readout workflow" src="https://user-images.githubusercontent.com/24938744/160615905-0c15a4dd-fef7-4148-971b-48fd902c353c.png">
+
 *Image from* [LDMX CERN Test Beam Readout Specification Document](https://docs.google.com/document/d/1IMJUOEzVnT-MHe2fJFSLsqBR9T6FTpqf_GP15dnBRMo/edit?usp=sharing)
+
 ## Glossary 
 - **HCal** Hadronic calorimeter 
 - **TS** Trigger scintillator 
