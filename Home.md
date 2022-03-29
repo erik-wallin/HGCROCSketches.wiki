@@ -1,6 +1,6 @@
 # Welcome to the HGCROCSketches wiki!
 
-This repository is for exploring and developing scripts for `pflib` library, responsible for communicating with the Polarfire FPGA on the HCAL and ECAL front ends for LDMX. Check out the `pflib` library in the formal LDMX codespace [here](https://github.com/LDMX-Software/pflib). 
+This repository is for exploring and developing scripts for `pflib` library, responsible for communicating with the Polarfire FPGA on the HCAL and ECAL front ends for LDMX. The front ends readout the SiPM signals (which correspond to the light collected in the scintillator bars). Check out the `pflib` library in the formal LDMX codespace [here](https://github.com/LDMX-Software/pflib). 
 
 `pflib`'s primary executable, [`pftool`](https://github.com/LDMX-Software/pflib/tree/main/tool), has an interactive mode. The user would navigate a series of menus to configure the Polarfire FPGA and conduct tests like charge injection. Alternatively, one can run `pftool` in a scripting mode, using argument `-s`. This repository contains these scripts. The scripts are equivalent to lists of menu selections. 
 
@@ -14,10 +14,15 @@ Communication with the FPGA runs through Rogue and uHAL.
 ## Glossary 
 - **HCal** Hadronic calorimeter 
 - **TS** Trigger scintillator 
-- **RCE** 
+- **RCE** Reconfigurable cluster element 
     - **DPM** Data processing module 
     - **DTM** Timing module 
-- **CMB** Counter mother board 
+- **RTM** Rear transmission module 
+- **Backplane** 
+- **CMB** Counter mother board, which holds the SiPMs. The SiPMs collect light from the scintillator bars. 
+![CMB](https://user-images.githubusercontent.com/24938744/160644508-79115cfc-775b-49af-86a8-9e8c7880a7e8.jpeg)
+
+We can use an enclosed CMB inside a dark box to make tests, particularly LED flashes, to make calibrations. 
 
 # Setup (per ssh session)
 1. Connect to the CERN network, either by connecting to the wifi network "CERN" on-site or by logging into lxplus. 
