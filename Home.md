@@ -6,6 +6,17 @@ This repository is for exploring and developing scripts for `pflib` library, res
 
 Communication with the FPGA runs through Rogue and uHAL. 
 
+# Testbeam electronics readout overview 
+<img width="631" alt="readout workflow" src="https://user-images.githubusercontent.com/24938744/160615905-0c15a4dd-fef7-4148-971b-48fd902c353c.png">
+
+## Glossary 
+- **HCal** Hadronic calorimeter 
+- **TS** Trigger scintillator 
+- **RCE** 
+    - **DPM** Data processing module 
+    - **DTM** Timing module 
+- **CMB** Counter mother board 
+
 # Setup (per ssh session)
 1. Connect to the CERN network, either by connecting to the wifi network "CERN" on-site or by logging into lxplus. 
 2. Connect to the LDMX DAQ computer in the experimental hutch, `ssh ldmx@ldmxdaq-test.cern.ch`. Ask a team member for the password. 
