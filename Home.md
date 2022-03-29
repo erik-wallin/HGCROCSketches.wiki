@@ -43,11 +43,13 @@ export PFTOOLRC=/home/ldmx/pflib/pflib/dpm1.pftoolrc
 
 # Data collection 
 ## Charge injection
+The purpose of charge injection is to assess the dynamic range of the SiPMs. 
 1. Turn on the charge injection, `./pflib/pftool cob1-dpm1 -s run/charge_injection_setup_on.txt`
 2. Run the charge injection, `./pflib/pftool cob1-dpm1 -s run/pulseScan.txt`
 **We may have to clear our `data/led` directory before running..**
 
 ## LED flash and single-photoelectron spectrum 
+The purpose of the LED flash is to measure the single-photoelectron spectrum, from which we can extract the gain for the ADC. 
 
 # Data decoding 
 ```
